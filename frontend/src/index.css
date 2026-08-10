@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ============ 六期全局设计 token ============
+ * 命名后可直接用 Tailwind 工具类：bg-canvas / text-ink / border-line /
+ * bg-brand / text-income / text-expense / bg-gold-soft 等。
+ * 支出红、收入绿（中国大陆财务惯例）。
+ */
+@theme {
+  /* 画布与文字 */
+  --color-canvas: #f5f7f8;      /* 页面背景 */
+  --color-panel: #ffffff;       /* 卡片/面板 */
+  --color-ink: #172033;         /* 主文字（墨蓝） */
+  --color-ink-soft: #5b6472;    /* 次级文字 */
+  --color-ink-faint: #98a1b0;   /* 弱化文字 */
+  --color-line: #e4e7ec;        /* 边框/分割线 */
+  --color-hover: #eef1f3;       /* 行悬停 */
+
+  /* 品牌主色：深青绿 */
+  --color-brand: #245b54;
+  --color-brand-strong: #1b4740; /* hover/按下 */
+  --color-brand-soft: #e7f0ee;   /* 浅底 */
+  --color-brand-faint: #f2f7f6;  /* 极浅底 */
+
+  /* 语义色 */
+  --color-income: #16794c;       /* 收入绿 */
+  --color-income-soft: #e6f3ec;
+  --color-expense: #c2413b;      /* 支出红 */
+  --color-expense-soft: #f9eceb;
+  --color-gold: #a66f2b;         /* 铜金（强调/书签） */
+  --color-gold-soft: #f6efe3;
+  --color-warn: #b7791f;
+  --color-warn-soft: #fbf3e4;
+
+  /* 圆角：统一 8px 基准 */
+  --radius-card: 8px;
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+/* 深色模式预留：后续只需给 html.dark 覆盖同名变量即可全局换肤 */
+/* html.dark { --color-canvas: #10151d; --color-panel: #1a2230; ... } */
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* 数字金额用等宽数字，避免表格抖动 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 细滚动条（桌面壳内更精致） */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cdd4dc;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b3bcc7;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============ 八期：移动端基础体验 ============ */
+html,
+body,
+#root {
+  height: 100%;
+}
+/* 防止 iOS 在输入框聚焦时自动放大 */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+body {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none; /* 禁用下拉刷新/橡皮筋 */
+}

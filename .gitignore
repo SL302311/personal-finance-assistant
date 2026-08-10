@@ -1,0 +1,33 @@
+# Python environments, caches, and packaged desktop builds
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-release/
+venv/
+build/
+build-*/
+dist/
+release/
+*.exe
+*.apk
+*.aab
+*.zip
+
+# JavaScript and mobile generated files
+frontend/node_modules/
+frontend/dist/
+mobile/node_modules/
+mobile/.gradle/
+mobile/.dart_tool/
+mobile/android/.gradle/
+mobile/android/app/build/
+
+# Local financial records and runtime data
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.workbuddy/
+Thumbs.db
+.DS_Store
